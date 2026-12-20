@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Booklane · Library management</title>
+<link rel="stylesheet" href="style.css">
+</head><body class="library">
+<header><div class="wrap top"><strong><svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true"><rect width="36" height="36" rx="10" fill="var(--accent)"/><path d="M8 10v15l10 3 10-3V10l-10 3zM18 13v15" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round"/></svg>Booklane</strong><span class="subtitle">Library management</span><span id="today"></span></div></header>
+<main class="wrap">
+<div class="top hero"><div><small>WORKSPACE &nbsp; / &nbsp; OVERVIEW</small><h1>Library catalogue</h1></div><button id="add" class="solid">+ &nbsp; Add book</button></div>
+<div id="metrics"></div>
+<section><div class="top controls"><input type="search" aria-label="Search records" id="search" placeholder="Search books, authors or readers"><select id="filter" aria-label="Filter records"></select><select id="sort" aria-label="Sort records"></select><button id="csv">Export CSV</button></div>
+<div id="rows"></div><div class="top bottom"><span id="count"></span><button id="prev">Previous</button><button id="next">Next</button></div></section>
+<footer class="top"><span>AI-generated practice demo · Fictional data only · <span id="storage">Saved in this browser</span></span><button id="reset">Reset demo</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="heading"><div class="top"><h2 id="heading"></h2><button id="close" aria-label="Close">✕</button></div><div id="content"></div></dialog>
+<output id="notice" aria-live="polite"></output>
+<script src="model.js"></script><script src="app.js"></script></body></html>

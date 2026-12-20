@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict');
+const {seed,lend,checkIn,active,statusOf}=require('./model.js');
+const books=seed();
+assert.equal(books.length,new Set(books.map(x=>x.id)).size);
+const r={loans:[]},today='2026-12-30',due='2027-01-01';
+assert.equal(statusOf(r),'Available');
+assert.throws(()=>checkIn(r));
+assert.throws(()=>lend(r,' ',due,today));
+for(const d of ['2026-12-29','2027-02-30','abc'])assert.throws(()=>lend(r,'R',d,today));
+lend(r,'R',due,today);
+assert.equal(statusOf(r,due),'On loan');
+assert.equal(statusOf(r,'2027-01-02'),'Overdue');
+assert.throws(()=>lend(r,'R2',due,today));
+checkIn(r,due);assert.equal(active(r),undefined);
+lend(r,'R2',due,due);assert.equal(r.loans.length,2);
+assert.equal(r.loans[1].returned,due);
+console.log('Loan lifecycle and date checks passed');
+require('./smoke.cjs');
